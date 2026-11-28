@@ -46,7 +46,7 @@ NEXT_STANDALONE=1 NODE_OPTIONS="${BUILD_NODE_OPTIONS:---max-old-space-size=3072}
 OUT="$(mktemp -d)"; trap 'rm -rf "$OUT"' EXIT
 cp -a .next/standalone/. "$OUT/"
 mkdir -p "$OUT/.next"; cp -a .next/static "$OUT/.next/static"
-[ -d public ] && cp -a public "$OUT/public"
+if [ -d public ]; then mkdir -p "$OUT/public"; cp -a public/. "$OUT/public/"; fi # standalone may already hold public/ (traced files): merge, never nest
 # Never ship local env files: the server reads shared/.env through the service.
 find "$OUT" -maxdepth 1 -name '.env*' -delete
 
