@@ -57,6 +57,13 @@ tar -C "$OUT" -czf - . | remote "tar -C $BASE/releases/$REL -xzf -"
 echo "== install service and switch"
 UNIT="$(sed -e "s|@APP@|$APP|g" -e "s|@PORT@|$PORT|g" -e "s|@HEAP@|${HEAP_MB:-160}|g" -e "s|@MEM@|${MEM_MAX:-320M}|g" -e "s|@BIND@|${BIND:-127.0.0.1}|g" deploy/kvm/app.service)"
 printf '%s\n' "$UNIT" | remote "mkdir -p ~/.config/systemd/user && cat > ~/.config/systemd/user/$APP.service && systemctl --user daemon-reload && systemctl --user enable $APP >/dev/null 2>&1"
+# Hourly cron (only apps that ship cron.service and cron.timer): same unit names as the app, suffix -cron.
+if [ -f deploy/kvm/cron.service ]; then
+  for u in service timer; do
+    sed -e "s|@APP@|$APP|g" -e "s|@PORT@|$PORT|g" deploy/kvm/cron.$u | remote "cat > ~/.config/systemd/user/$APP-cron.$u"
+  done
+  remote "systemctl --user daemon-reload && systemctl --user enable --now $APP-cron.timer >/dev/null 2>&1"
+fi
 remote "set -e; prev=\$(readlink $BASE/current || true); echo \"\$prev\" > $BASE/.previous
   ln -sfn $BASE/releases/$REL $BASE/current.tmp && mv -T $BASE/current.tmp $BASE/current
   systemctl --user restart $APP"

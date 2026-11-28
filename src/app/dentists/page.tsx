@@ -28,6 +28,13 @@ export const metadata: Metadata = {
     title: `Our dentists · ${siteConfig.name}`,
     description,
     url: "/dentists",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Our dentists · ${siteConfig.name}`,
+    description,
+    images: ["/opengraph-image"],
   },
 };
 

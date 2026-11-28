@@ -30,6 +30,13 @@ export const metadata: Metadata = {
     title: `Treatments and prices · ${siteConfig.name}`,
     description,
     url: "/services",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Treatments and prices · ${siteConfig.name}`,
+    description,
+    images: ["/opengraph-image"],
   },
 };
 

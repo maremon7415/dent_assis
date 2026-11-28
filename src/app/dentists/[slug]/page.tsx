@@ -46,6 +46,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${d.name} · ${siteConfig.name}`,
       description,
       url: `/dentists/${slug}`,
+      images: ["/opengraph-image"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${d.name} · ${siteConfig.name}`,
+      description,
+      images: ["/opengraph-image"],
     },
   };
 }

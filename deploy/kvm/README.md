@@ -16,7 +16,7 @@ This app runs on my KVM server as the Linux user `emon`, fully apart from the ot
 
 Rollback by hand: `bash deploy/kvm/deploy.sh --rollback`.
 
-Env change: edit `deploy/kvm/.env.production` (gitignored), then `bash deploy/kvm/push-env.sh deploy/kvm/.env.production` (restarts the app).
+Env change: edit `.env.local` (gitignored; the same file serves local runs and the server), then `bash deploy/kvm/push-env.sh` (restarts the app). Server-only, non-secret lines go in `deploy/kvm/server.env`.
 
 Logs: `. ~/.config/emon-kvm/env; ssh -i "$KVM_KEY" -o UserKnownHostsFile="$KVM_KNOWN_HOSTS" emon@"$KVM_HOST" 'journalctl --user -u <APP> -n 100'`.
 

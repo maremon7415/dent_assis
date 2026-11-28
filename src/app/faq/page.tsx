@@ -20,6 +20,13 @@ export const metadata: Metadata = {
     title: `Questions and answers · ${siteConfig.name}`,
     description,
     url: "/faq",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Questions and answers · ${siteConfig.name}`,
+    description,
+    images: ["/opengraph-image"],
   },
 };
 

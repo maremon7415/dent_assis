@@ -1,0 +1,11 @@
+[Unit]
+Description=@APP@ hourly appointment processing
+After=@APP@.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/srv/dev/emon/@APP@/shared/.env
+# Exits 0 when CRON_SECRET is empty. The header goes through stdin so the secret is not in the process list.
+ExecStart=/bin/sh -c '[ -n "$CRON_SECRET" ] || exit 0; printf "header = \\"Authorization: Bearer %%s\\"\\n" "$CRON_SECRET" | curl -fsS -m 60 -X POST -K - http://127.0.0.1:@PORT@/api/cron/process-appointments'
+NoNewPrivileges=true
+PrivateTmp=true
