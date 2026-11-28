@@ -56,3 +56,6 @@ next-env.d.ts
 /e2e/.auth/
 /e2e/.results/
 /playwright-report/
+
+# KVM deploy env files (values stay off git)
+deploy/kvm/.env*

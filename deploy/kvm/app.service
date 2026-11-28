@@ -1,0 +1,22 @@
+[Unit]
+Description=@APP@ (isolated personal site)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/srv/dev/emon/@APP@/current
+EnvironmentFile=/srv/dev/emon/@APP@/shared/.env
+Environment=NODE_ENV=production
+Environment=PORT=@PORT@
+Environment=HOSTNAME=@BIND@
+Environment=NODE_OPTIONS=--max-old-space-size=@HEAP@
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+MemoryHigh=@MEM@
+MemoryMax=@MEM@
+CPUQuota=50%
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target
