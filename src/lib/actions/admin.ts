@@ -33,7 +33,7 @@ import {
   todayInClinic,
   weekdayOfLocalDate,
 } from "@/lib/time";
-import { generateAvatar } from "@/lib/utils";
+import { doctorImageSrc, generateAvatar } from "@/lib/utils";
 import {
   type AdminAppointmentsQuery,
   type AdminPatientsQuery,
@@ -563,7 +563,7 @@ function toAdminDoctor(d: AdminDoctorRow, now = new Date()): AdminDoctorDTO {
     phone: d.phone,
     speciality: d.speciality,
     bio: d.bio,
-    imageUrl: d.imageUrl,
+    imageUrl: doctorImageSrc(d.imageUrl, d.name),
     gender: d.gender,
     yearsExperience: d.yearsExperience,
     languages: d.languages,

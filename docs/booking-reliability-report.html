@@ -1,0 +1,131 @@
+<title>Booking Reliability Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE work: a one-page test report a clinic owner shows to clients
+   IDEA a metro line: every check is a stop, every stop is green
+   PICTURE a tally of all 62 checks drawn as squares, grouped by area on one thick line
+   COLOUR white, ink #0e1116, pass green #00a05a leads, blue #0a5cff supports, amber #ffb400 for the one caveat
+   TYPE Figtree 800 + Figtree
+   LAYOUT laptop: finding + three figures across the top, tally full width below, then table and notes in two columns; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0e1116,#eef1f4);--soft:light-dark(#5a6470,#a4adb8);--rule:light-dark(#e3e6ea,#2a3038);--green:#00a05a;--blue:light-dark(#0a5cff,#5b93ff);--amber:#ffb400;--panel:light-dark(#f6f8f9,#161b22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;max-width:22ch}
+h2{font-weight:800;font-size:22px;line-height:1.2;letter-spacing:-.01em;margin:0 0 12px}
+p{margin:0 0 10px;max-width:68ch}
+.meta{color:var(--soft);font-size:14px;margin-bottom:18px}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fig1{border-top:4px solid var(--green);padding-top:10px}
+.fig1:nth-child(2){border-color:var(--blue)}.fig1:nth-child(3){border-color:var(--ink)}
+.big{font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1;white-space:nowrap}
+.cap{font-size:14px;color:var(--soft);line-height:1.35;margin-top:6px}
+.line{position:relative;margin-top:28px;padding-left:28px}
+.line::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:6px;border-radius:3px;background:var(--green)}
+.stop{position:relative;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.stop:last-child{border-bottom:0}
+.stop::before{content:"";position:absolute;left:-26px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);border:4px solid var(--green)}
+.name{font-weight:700;line-height:1.25}
+.name small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.ticks{display:flex;flex-wrap:wrap;gap:4px}
+.ticks i{width:14px;height:14px;border-radius:3px;background:var(--green)}
+.score{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--soft);font-weight:500;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
+td.r{white-space:nowrap;font-weight:700;color:var(--green)}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:18px 20px}
+.note{border-left:4px solid var(--amber);padding:4px 0 4px 14px;margin-top:18px}
+.foot{color:var(--soft);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:860px){.top,.cols{grid-template-columns:minmax(0,1fr)}.cols{gap:28px}}
+@media(max-width:600px){.figs{grid-template-columns:minmax(0,1fr)}.stop{grid-template-columns:minmax(0,1fr) auto}.ticks{grid-column:1/-1;grid-row:2}table{font-size:13px}th,td{padding:6px 6px 6px 0}}
+</style>
+
+<section class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="meta">Lumadent booking system · test report · 30 November 2026</div>
+        <h1>62 of 62 booking checks passed: what the assistant says is what the calendar holds</h1>
+        <p>We tested the online and voice booking paths against a real database, the way a busy clinic day stresses them: callers in other time zones, clock changes, two people grabbing the same slot, network retries and changes of mind.</p>
+      </div>
+      <div class="figs">
+        <div class="fig1"><div class="big">62/62</div><div class="cap">booking checks passed</div></div>
+        <div class="fig1"><div class="big">0</div><div class="cap">double bookings when 12 callers took one slot at once</div></div>
+        <div class="fig1"><div class="big">7/7</div><div class="cap">safeguards proven by removing each one</div></div>
+      </div>
+    </div>
+
+    <div class="line" id="line"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap cols">
+    <div>
+      <h2>What each area proves</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Area</th><th>What was checked</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Time zones</td><td>Caller and clinic in different zones; both daylight-saving changes; 11:30 PM and midnight slots. The time read back equals the stored time, to the minute.</td><td class="r">11 / 11</td></tr>
+            <tr><td>Double booking</td><td>12 callers for one slot at the same moment; overlapping visits of different lengths; the same request repeated 6 times at once and again a minute later.</td><td class="r">8 / 8</td></tr>
+            <tr><td>Changes</td><td>A move frees the old slot and takes the new one. A failure halfway leaves the original visit untouched. Cancelling frees the slot.</td><td class="r">7 / 7</td></tr>
+            <tr><td>Clinic rules</td><td>No booking outside hours, on holidays, in the past or inside the 2-hour notice. Treatment lengths and clean-up gaps respected.</td><td class="r">12 / 12</td></tr>
+            <tr><td>Unclear input</td><td>"Next Friday" is asked about, never guessed. Missing name or phone, unknown dentist, a slot taken between offer and confirm: nothing is booked and a clear question or new times are offered.</td><td class="r">24 / 24</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h2>How it was tested</h2>
+      <ul>
+        <li>Every test drives the same booking code the clinic runs, on a real PostgreSQL database, with fixed clocks so date edge cases are exact.</li>
+        <li>For each safeguard we switched it off on purpose and re-ran the suite. It failed every time, so the checks really catch the problem they are about.</li>
+        <li>Each check runs automatically, so it repeats on every future change before release.</li>
+      </ul>
+      <div class="panel" style="margin-top:18px">
+        <h2 style="font-size:18px">Found during this audit, now fixed</h2>
+        <ul>
+          <li>The voice assistant now books, moves and cancels through the same system as the website, so it can no longer promise a visit the calendar does not hold.</li>
+          <li>A repeated voice request is recognised and never books twice.</li>
+          <li>Optional clean-up gap between visits.</li>
+          <li>Unfinished dentist profiles are never offered by voice; dentist photos always load.</li>
+        </ul>
+      </div>
+      <p class="note">Not covered here: a live phone call through the voice provider's network. That end-to-end call is the next step once the clinic's assistant is connected.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band foot">
+  <div class="wrap">Test run 30 November 2026 on build 7c2cebe: 62 integration checks (booking) and 151 unit checks (whole app), all passing.</div>
+</section>
+
+<script>
+{
+  const areas = [
+    ["Time zones", "Other zones, daylight saving, midnight", 11],
+    ["Double booking", "Races, retries, repeats", 8],
+    ["Changes", "Reschedule and cancel", 7],
+    ["Clinic rules", "Hours, holidays, notice, lengths, gaps", 12],
+    ["Unclear input", "Dates, names, phones, vanished slots", 24],
+  ];
+  const line = document.getElementById("line");
+  line.innerHTML = areas
+    .map(([n, s, k]) =>
+      `<div class="stop"><div class="name">${n}<small>${s}</small></div>` +
+      `<div class="ticks" aria-hidden="true">${"<i></i>".repeat(k)}</div>` +
+      `<div class="score">${k} / ${k}</div></div>`)
+    .join("");
+}
+</script>

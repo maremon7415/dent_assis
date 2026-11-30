@@ -10,6 +10,7 @@ import type { ActionResult } from "@/lib/action-result";
 import { summariseSchedule } from "@/lib/availability";
 import { NotFoundError, runAction } from "@/lib/errors";
 import { prisma } from "@/lib/prisma";
+import { doctorImageSrc } from "@/lib/utils";
 import { idSchema } from "@/lib/validation";
 import {
   type AdminDoctorDTO,
@@ -114,7 +115,7 @@ function toPublicDoctor(
     name: d.name,
     speciality: d.speciality,
     bio: d.bio,
-    imageUrl: d.imageUrl,
+    imageUrl: doctorImageSrc(d.imageUrl, d.name),
     gender: d.gender,
     yearsExperience: d.yearsExperience,
     languages: d.languages,

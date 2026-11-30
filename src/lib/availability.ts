@@ -36,6 +36,8 @@ export interface AvailabilityRules {
   slotMinutes: number;
   minNoticeHours: number;
   bookingWindowDays: number;
+  /** Clean-up gap kept free before and after every booked appointment (not around time off). */
+  bufferMinutes?: number;
 }
 
 export interface AvailabilityInput extends AvailabilityRules {
@@ -95,7 +97,15 @@ export function computeAvailableSlots(input: AvailabilityInput): Slot[] {
   const block = blockMinutes(input.durationMinutes, input.slotMinutes);
   const weekday = weekdayOfLocalDate(input.date);
   const earliest = input.now.getTime() + input.minNoticeHours * 36e5;
-  const blockers = [...input.timeOff, ...input.busy];
+  const buffer = Math.max(0, input.bufferMinutes ?? 0) * 60_000;
+  // Appointments block their own time plus the buffer on both sides; time off blocks exactly itself.
+  const blockers = [
+    ...input.timeOff,
+    ...input.busy.map((b) => ({
+      startsAt: new Date(b.startsAt.getTime() - buffer),
+      endsAt: new Date(b.endsAt.getTime() + buffer),
+    })),
+  ];
 
   const byStart = new Map<number, Slot>();
   for (const window of input.schedules) {

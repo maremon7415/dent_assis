@@ -11,6 +11,7 @@ import type {
   VisitNote,
 } from "@prisma/client";
 import { siteConfig } from "@/config/site";
+import { doctorImageSrc } from "@/lib/utils";
 import { hasMinNotice } from "./availability";
 import { ACTIVE_STATUSES, appointmentInterval } from "./booking";
 import {
@@ -180,7 +181,7 @@ export function toAppointmentDTO(
       id: a.doctor.id,
       name: a.doctor.name,
       speciality: a.doctor.speciality,
-      imageUrl: a.doctor.imageUrl,
+      imageUrl: doctorImageSrc(a.doctor.imageUrl, a.doctor.name),
       slug: a.doctor.slug,
     },
     service: a.service
@@ -203,7 +204,7 @@ export function toAppointmentDTO(
     canReschedule: changeable,
     canReview: a.status === "COMPLETED" && !a.review,
     doctorName: a.doctor.name,
-    doctorImageUrl: a.doctor.imageUrl,
+    doctorImageUrl: doctorImageSrc(a.doctor.imageUrl, a.doctor.name),
     doctorId: a.doctor.id,
   };
 }

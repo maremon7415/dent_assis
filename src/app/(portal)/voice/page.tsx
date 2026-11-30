@@ -4,7 +4,9 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { AssistantGuide } from "@/components/voice/AssistantGuide";
 import { AssistantUnavailable } from "@/components/voice/AssistantUnavailable";
 import VapiWidget from "@/components/voice/VapiWidget";
+import { requireUser } from "@/lib/auth";
 import { isVapiConfigured } from "@/lib/vapi";
+import { signPatientToken } from "@/lib/voice/token";
 
 export const metadata: Metadata = {
   title: "AI assistant",
@@ -16,6 +18,9 @@ export default async function VoicePage() {
   const hasPlan = has({ plan: "ai_basic" }) || has({ plan: "ai_pro" });
   const configured = isVapiConfigured();
   const user = hasPlan && configured ? await currentUser() : null;
+  // Lets the assistant's booking tools act for this patient only (null when voice booking is off).
+  const patientToken =
+    hasPlan && configured ? signPatientToken((await requireUser()).id) : null;
 
   return (
     <>
@@ -30,7 +35,10 @@ export default async function VoicePage() {
           ) : !configured ? (
             <AssistantUnavailable reason="not-configured" />
           ) : (
-            <VapiWidget firstName={user?.firstName} />
+            <VapiWidget
+              firstName={user?.firstName}
+              patientToken={patientToken}
+            />
           )}
         </div>
         <div className="lg:col-span-5">
