@@ -49,6 +49,7 @@ export function clinicRules(): AvailabilityRules {
     slotMinutes: siteConfig.clinic.slotMinutes,
     minNoticeHours: siteConfig.clinic.minNoticeHours,
     bookingWindowDays: siteConfig.clinic.bookingWindowDays,
+    bufferMinutes: siteConfig.clinic.bufferMinutes,
   };
 }
 
@@ -88,6 +89,10 @@ export async function loadAvailabilityContext(
 ): Promise<AvailabilityContext> {
   const legacyFrom = new Date(range.start.getTime() - 2 * 864e5);
   const legacyTo = new Date(range.end.getTime() + 2 * 864e5);
+  // Widen the appointment window by the buffer so a visit just before midnight still guards the next day.
+  const pad = siteConfig.clinic.bufferMinutes * 60_000;
+  const busyFrom = new Date(range.start.getTime() - pad);
+  const busyTo = new Date(range.end.getTime() + pad);
   const [schedules, timeOff, appts] = await Promise.all([
     db.doctorSchedule.findMany({
       where: { doctorId },
@@ -107,7 +112,7 @@ export async function loadAvailabilityContext(
         status: { in: BLOCKING_STATUSES },
         ...(excludeAppointmentId ? { id: { not: excludeAppointmentId } } : {}),
         OR: [
-          { startsAt: { lt: range.end }, endsAt: { gt: range.start } },
+          { startsAt: { lt: busyTo }, endsAt: { gt: busyFrom } },
           { startsAt: null, date: { gte: legacyFrom, lte: legacyTo } },
         ],
       },
