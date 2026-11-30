@@ -32,8 +32,11 @@ const STATUS: Record<CallState, string> = {
  */
 export default function VapiWidget({
   firstName,
+  patientToken,
 }: {
   firstName?: string | null;
+  /** Signed on the server; lets the assistant's booking tools act for this patient only. */
+  patientToken?: string | null;
 }) {
   const [state, setState] = useState<CallState>("idle");
   const [speaking, setSpeaking] = useState(false);
@@ -104,7 +107,15 @@ export default function VapiWidget({
     setError(null);
     setState("connecting");
     try {
-      await getVapi().start(vapiAssistantId);
+      // The tools read these back from the call (src/lib/voice/handler.ts). The caller's own zone is
+      // only used to add "which is ... your time"; bookings are always in the clinic's timezone.
+      const callerTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      await getVapi().start(
+        vapiAssistantId,
+        patientToken
+          ? { variableValues: { patientToken, callerTimeZone } }
+          : undefined,
+      );
     } catch (e) {
       console.error("[vapi] start failed", e);
       setState("error");

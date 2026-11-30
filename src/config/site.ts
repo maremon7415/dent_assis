@@ -24,10 +24,17 @@ export const siteConfig = {
   clinic: {
     /** IANA zone every appointment date/time is interpreted in. */
     timezone: process.env.CLINIC_TIMEZONE ?? "UTC",
+    /** True when CLINIC_TIMEZONE was set explicitly; the voice booking tools refuse to run without it. */
+    timezoneConfigured: !!process.env.CLINIC_TIMEZONE,
     currency: process.env.NEXT_PUBLIC_CURRENCY ?? "USD",
     locale: "en-US",
     /** Slot grid in minutes; a service's duration is rounded up to whole slots. */
     slotMinutes: 30,
+    /** Gap kept free before and after each booked visit (clean-up, notes). 0 = back to back. */
+    bufferMinutes: Math.max(
+      0,
+      Number.parseInt(process.env.CLINIC_BUFFER_MINUTES ?? "0", 10) || 0,
+    ),
     /** How far ahead patients may book. */
     bookingWindowDays: 30,
     /** Minimum notice before an appointment can be booked, moved or cancelled online. */

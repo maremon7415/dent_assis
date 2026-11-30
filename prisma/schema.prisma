@@ -205,6 +205,23 @@ model Review {
   @@map("reviews")
 }
 
+/// One row per Vapi tool call (its id), claimed before the tool runs. A retried call with the same id
+/// gets the stored result back instead of booking, moving or cancelling a second time.
+model VoiceToolCall {
+  /// Vapi's toolCall id.
+  id        String   @id
+  name      String
+  userId    String
+  /// PENDING while the first attempt runs, DONE once `result` is stored.
+  status    String   @default("PENDING")
+  result    Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+  @@map("voice_tool_calls")
+}
+
 enum Role {
   PATIENT
   ADMIN

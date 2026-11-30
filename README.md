@@ -81,6 +81,8 @@ tests load both, `.env.local` wins). Every variable is documented in `.env.examp
 | `NEXT_PUBLIC_CURRENCY`, `NEXT_PUBLIC_CLINIC_PHONE`, `NEXT_PUBLIC_CLINIC_ADDRESS` | no | Display currency and contact details |
 | `CRON_SECRET` | prod | Bearer secret for the reminder job (min 16 chars) |
 | `NEXT_PUBLIC_VAPI_API_KEY`, `NEXT_PUBLIC_VAPI_ASSISTANT_ID` | no | AI voice assistant |
+| `VAPI_SERVER_SECRET` | for voice booking | Secret for the assistant's booking tools, see [docs/VOICE_BOOKING.md](docs/VOICE_BOOKING.md) |
+| `CLINIC_BUFFER_MINUTES` | no | Minutes kept free before and after each booked visit (default 0) |
 
 ### 4. Schema and seed data
 
@@ -112,6 +114,7 @@ with `UPDATE users SET role = 'ADMIN' WHERE email = '…';`.
 | `npm run lint` / `format` | Biome check / format |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm test` | Unit tests (Vitest): availability, time zones and DST, booking rules, authorization guards, reminders, email, DTOs |
+| `npm run test:int` | Booking reliability suite against a real Postgres test database (`TEST_DATABASE_URL`, name must contain "test"): time zones and DST, double booking and retries, reschedule/cancel atomicity, clinic rules, bad input |
 | `npm run test:e2e` | End-to-end and accessibility tests (Playwright + axe) against a production build, see below |
 | `npm run db:push` / `db:constraints` | Sync the schema and CHECK constraints / re-apply just the constraints |
 | `npm run db:seed` / `db:seed:demo` | Seed data |
