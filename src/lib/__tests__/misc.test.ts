@@ -75,3 +75,24 @@ describe("generated avatars", () => {
     expect(decodeURIComponent(url)).toContain(">AO<");
   });
 });
+
+describe("doctorImageSrc", () => {
+  it("keeps the clinic's own images and replaces outside links with the initials avatar", async () => {
+    const { doctorImageSrc, generateAvatar } = await import("../utils");
+    const own = generateAvatar("Dr. Amara Okafor");
+    expect(doctorImageSrc(own, "Dr. Amara Okafor")).toBe(own);
+    expect(doctorImageSrc("/team/amara.webp", "Dr. Amara Okafor")).toBe(
+      "/team/amara.webp",
+    );
+    for (const bad of [
+      "https://avatar.iran.liara.run/public/boy?username=dr.siam",
+      "//evil.example/x.png",
+      "javascript:alert(1)",
+      "data:image/svg+xml;utf8,x",
+      "",
+      null,
+    ]) {
+      expect(doctorImageSrc(bad, "Dr. Siam")).toBe(generateAvatar("Dr. Siam"));
+    }
+  });
+});

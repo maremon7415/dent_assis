@@ -41,6 +41,24 @@ export function generateAvatar(
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
+/**
+ * The picture shown for a dentist. Only the clinic's own images are used: generated initials avatars
+ * (data:image/...) or files served by this site ("/..."). Anything else, such as the third-party
+ * avatar-service links early test entries were saved with, falls back to the generated avatar, so a
+ * dentist card never shows a broken image or loads from an outside host.
+ */
+export function doctorImageSrc(
+  imageUrl: string | null | undefined,
+  name: string,
+): string {
+  const url = (imageUrl ?? "").trim();
+  if (/^data:image\/svg\+xml;utf8,(%3Csvg|<svg)/i.test(url)) return url;
+  if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]{32,}$/.test(url))
+    return url;
+  if (url.startsWith("/") && !url.startsWith("//")) return url;
+  return generateAvatar(name);
+}
+
 /** US-style phone formatting for inputs. */
 export const formatPhoneNumber = (value: string) => {
   if (!value) return value;
